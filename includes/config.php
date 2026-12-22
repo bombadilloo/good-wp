@@ -41,7 +41,6 @@ return array(
 		'users.php',
 		'tools.php',
 		'ai1wm_export',
-		'advanced_db_cleaner',
 		'edit.php?post_type=acf-field-group',
 		'wp-mail-smtp',
 	),

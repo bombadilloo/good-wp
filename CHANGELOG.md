@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.4.1
+
+- Removed Advanced Database Cleaner from the hidden client menus (no longer part of the base).
+
 ## 3.4.0
 
 - Protected plugins: new `client_hidden_plugins` setting (default: MainWP Child, Safe SVG).
