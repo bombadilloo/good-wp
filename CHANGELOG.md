@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.5.1
+
+- Clone guard also clears Elementor's local Google Font copies (Elementor's own "Clear Files & Data" doesn't).
+
 ## 3.5.0
 
 - Clone guard: when the site runs under a new address (after importing the base, or a move), per-site

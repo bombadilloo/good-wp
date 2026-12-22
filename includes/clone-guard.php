@@ -7,7 +7,7 @@
  * On the first request under a new address it:
  * - deletes per-site secrets so the plugins that own them generate fresh ones
  *   (Rank Math's MCP sign-in secret, Elementor's connect key, WP Mail SMTP's encryption key);
- * - clears Elementor's generated CSS and local font files (they contain the old domain);
+ * - clears Elementor's generated CSS and its local Google Font copies (they contain the old domain);
  * - shows agency users a notice linking to the new-site checklist.
  *
  * All-in-One WP Migration already keeps the target site's own ai1wm_secret_key on import.
@@ -52,9 +52,13 @@ add_action( 'init', function () {
 		delete_option( $option );
 	}
 
-	// Elementor's generated files contain the old domain.
+	// Elementor's generated CSS and its local copies of Google Fonts contain the old domain.
+	// (Elementor's "Clear Files & Data" button doesn't clear the font copies, so both are done here.)
 	if ( did_action( 'elementor/loaded' ) && class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->files_manager ) ) {
 		\Elementor\Plugin::$instance->files_manager->clear_cache();
+	}
+	if ( class_exists( '\Elementor\Core\Files\Fonts\Google_Font' ) ) {
+		\Elementor\Core\Files\Fonts\Google_Font::clear_cache();
 	}
 
 	update_option( GOOD_WP_CLONE_NOTICE_OPTION, untrailingslashit( home_url() ), false );
