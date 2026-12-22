@@ -32,6 +32,11 @@ It's a regular plugin: install it, and the whole admin and login page change wit
 - Login page in the same design, with a logo and a "need help?" contact line.
 - Footer credit instead of the WordPress version.
 
+**Safe copies of the base site**
+- When a site starts running under a new address (an All-in-One WP Migration import of the base, or
+  a move to live), Good WP resets per-site secrets, clears Elementor's generated files, and shows
+  agency users a link to the [new-site checklist](https://github.com/bombadilloo/good-going-theme/blob/main/docs/new-site-checklist.md).
+
 **Safe updates**
 - Updates arrive through the normal WordPress updates screen, straight from this repository's
   releases. Every release is signed, and sites refuse anything that isn't.

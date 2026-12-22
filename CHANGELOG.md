@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.5.0
+
+- Clone guard: when the site runs under a new address (after importing the base, or a move), per-site
+  secrets (Rank Math MCP, Elementor connect, WP Mail SMTP key) are reset, Elementor's generated files are
+  cleared, and agency users get a notice linking to the new-site checklist.
+
 ## 3.4.1
 
 - Removed Advanced Database Cleaner from the hidden client menus (no longer part of the base).
